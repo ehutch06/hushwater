@@ -79,7 +79,38 @@ body.updateLocked #menu,body.updateLocked #hud,body.updateLocked #pauseScreen{po
 .playerCountBadge{padding:7px 10px;background:#112f43dd;border:1px solid #9de1d055;border-radius:3px;color:#dff8ef;font-size:8px;letter-spacing:1px;font-weight:900;white-space:nowrap}.mapModal{width:760px;max-width:96vw}.mapTabs{display:flex;gap:6px;overflow-x:auto;margin:4px 0 12px;padding-bottom:5px}.mapTabs button{flex:1 0 112px;padding:9px 8px;border:1px solid #9de1d033;background:#102f42;color:#9fc1bd;border-radius:3px;font-size:7px;letter-spacing:.8px}.mapTabs button.selected{background:#2f6670;color:#fff;border-color:#9de1d099}.mapPage{display:grid;grid-template-columns:220px 1fr;gap:18px;padding:15px;background:#0c2839dd;border:1px solid #d9f2e52b;border-radius:5px}.mapIslandArt{position:relative;min-height:250px;border-radius:5px;background:radial-gradient(ellipse at center,#6d987d 0 32%,#508778 33% 43%,#24536b 44% 100%);box-shadow:inset 0 0 0 4px #9de1d01f;image-rendering:pixelated}.mapIslandArt::after{content:'✦';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:34px;color:#ffe5ad;text-shadow:0 2px #4d3850}.mapIslandArt.locked{filter:grayscale(1) brightness(.45)}.mapIslandArt.locked::after{content:'?'}.mapDetails h3{margin:0;color:#ffe5ad;font-size:18px;letter-spacing:1.4px}.mapDetails>p{color:#b9d7cf;font-size:9px;line-height:1.5}.mapProgress{height:9px;background:#071b2a;border-radius:8px;overflow:hidden;margin:12px 0}.mapProgress i{display:block;height:100%;background:#9de1d0}.mapFinds{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.mapFind{padding:9px;border:1px solid #d9f2e522;background:#15364a;border-radius:3px;color:#9fc1bd;font-size:8px;letter-spacing:.5px}.mapFind.found{color:#fff;border-color:#9de1d066;background:#23574f}.mapFind b{display:block;margin-bottom:3px;color:#ffe5ad}.favoriteToggle{min-width:48px!important;font-size:7px!important;letter-spacing:.5px!important}.inventorySlot.favorite,.storageSlot.favorite{box-shadow:inset 0 0 0 2px #ffe5ad88}@media(max-width:700px){.mapPage{grid-template-columns:1fr}.mapIslandArt{min-height:150px}.mapFinds{grid-template-columns:1fr}.playerCountBadge{display:none}}
 #updateLog{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;background:#061522e8;backdrop-filter:blur(8px)}#updateLog.hidden{display:none}#updateLog .updateLogCard{width:min(720px,92vw);max-height:82vh;overflow:auto;padding:30px;border:1px solid #9de1d055;border-radius:8px;background:linear-gradient(180deg,#173d4d,#0b2637);box-shadow:0 30px 90px #0009;color:#e8f3ec}#updateLog h2{margin:4px 0 8px;font:700 32px/1 Georgia,serif;color:#fff4df}#updateLog .updateLogVersion{color:#9de1d0;font-size:10px;letter-spacing:1.6px}#updateLog ul{padding-left:20px;line-height:1.65;font-size:12px;color:#d8e8e2}#updateLog button{width:100%;margin-top:14px;padding:13px;border-radius:5px;background:#ffe5ad;color:#163747;font-weight:900;letter-spacing:1px}
 </style>
-</head>
+<style>
+#menu{background:linear-gradient(90deg,#102f419c,transparent 72%);font-family:'Trebuchet MS',system-ui,sans-serif}
+#menu .brandMark{background:#ffcb29;color:#153eac;border-radius:50%;transform:rotate(-12deg)}
+#menu .menuCard{background:#fff7e6;color:#152f40;border:0;border-radius:25px;box-shadow:0 14px 60px #132c3e38;overflow-y:auto;max-height:calc(100dvh - 138px);padding:24px 30px}
+#menu .menuCard h1{color:#123da3;font:1000 clamp(44px,5vw,80px)/.83 'Arial Black',system-ui;letter-spacing:-.075em;margin:16px 0;text-shadow:none}
+#menu h1 em{color:#eb4626;font:inherit}
+#menu .lead,#menu .menuStatus,#menu .identityRow label,#menu .colorChoice>span,#menu .eyebrow{color:#294549}
+#menu .lead{font-size:14px;line-height:1.35}
+#menu .identityRow input,#menu .identityRow select{background:#f4e9ce;color:#143640;border:1px solid #dbceb0}
+#menu .identityRow{background:none;border:0}
+#menu .avatarPreview{background:#a9d7bc;color:#123739}
+#menu #hostButton,#menu #joinButton{background:#1549bf;color:white;border:0;border-radius:15px;box-shadow:none}
+#menu #joinButton{background:#ffca25;color:#172f40}
+#menu .modeButtons button :is(strong,b,small){color:inherit}
+#menu #soloButton{width:100%;padding:11px;border-radius:12px;color:#fff;background:#12644d;border:0;border-radius:14px}
+#menu button:hover{filter:brightness(1.09)}
+#menu #colorSwatches{display:grid;grid-template-columns:repeat(5,20px);gap:5px}
+#menu #colorSwatches button{width:19px;height:19px;min-width:0;padding:0;border:1px solid #102f4126}
+#menu #colorSwatches button[aria-checked=true]{outline:2px solid #122d42;outline-offset:1px}
+#menu #connectionForm{background:#193e48;padding:15px;border-radius:14px;color:#fff}
+#menu .print{float:right;width:34%;margin:10px 0 0 6px}
+@media(max-height:800px){#menu .menuCard{padding:16px 22px;max-height:calc(100dvh - 110px)}#menu .menuCard h1{font-size:46px;margin:9px 0}#menu .lead{margin:7px 0}#menu .print{width:26%}}
+</style>
+<style>
+#menu .lead,.objectivePanel h3{font-family:system-ui,sans-serif}
+.hudActions .hudButton,.objectivePanel,.questPanel,.campfireReadout,.hotbar{border-radius:14px!important;background:#103b3feb!important;border:1px solid #f1eac833!important}
+.hudActions .hudButton kbd,.objectiveKicker{color:#ffcf41!important}
+#hud #mapButton,#hud #inventoryButton{background:#1645a9!important}
+#hud #questBookButton{background:#af422c!important}
+#menu .menuCard .identityRow{align-items:center}
+#menu #soloButton{padding:10px 0;font-size:12px}
+</style></head>
 <body>
 
   <div id="desktopUpdater" aria-live="polite">
@@ -104,13 +135,13 @@ body.updateLocked #menu,body.updateLocked #hud,body.updateLocked #pauseScreen{po
       <div class="topActions"><button id="menuFullscreen" class="menuSettingsButton">FULLSCREEN</button><button id="menuSettings" class="menuSettingsButton">SETTINGS</button><div class="topPill"><i></i> 2–4 FRIENDS · BROWSER ROOMS</div></div>
     </header>
     <section class="menuCard">
-      <div class="eyebrow"><span></span>WELCOME TO THE QUIET SIDE OF THE INTERNET</div>
-      <h1>TAKE IT<br><em>SLOW.</em></h1>
-      <p class="lead">A big, quiet island for gathering, fishing, wandering a tiny village, and building one signal bright enough to bring you home.</p>
+      <div class="eyebrow"><span></span>FIELD NOTES &nbsp; / &nbsp; 01</div>
+      <svg class="print" viewBox="0 0 170 125" aria-hidden="true"><circle cx="108" cy="38" r="36" fill="#ffbf16"/><path fill="#157251" d="M0 87Q20 8 62 54T170 57V88Z"/><path d="M5 85Q25 70 45 85T85 85T125 85T165 85M5 109Q25 94 45 109T85 109T125 109T165 109" stroke="#1549bf" fill="none" stroke-width="13"/><path d="M13 48L37 3L61 48Z" fill="#f04c2d"/></svg><h1>TAKE IT<br><em>SLOW.</em></h1>
+      <p class="lead">Fish off the dock, settle into the village and build a signal bright enough to bring you home.</p>
       <div class="identityRow">
         <label>YOUR NAME<input id="playerName" maxlength="16" value="Riffraff" autocomplete="off"></label>
         <div class="colorChoice"><span>YOUR COLOR</span><div id="colorSwatches" role="radiogroup" aria-label="Your color"></div></div>
-        <div class="styleChoice"><label>SKIN<select id="skinChoice"><option value="0x8d5f4e">EMBER</option><option value="0xb87958">CLAY</option><option value="0xd69b78">HONEY</option><option value="0xf0c2a0">PEARL</option><option value="0x5f3b32">UMBER</option><option value="0xf5d3ba">SUNRISE</option></select></label><label>HAT<select id="hatChoice"><option value="0x674637">CEDAR</option><option value="0xe6cb9a">SAND</option><option value="0x9de1d0">SEAFOAM</option><option value="0xb9a6f4">LILAC</option><option value="0xffe5ad">SUNLIGHT</option><option value="0x253746">MIDNIGHT</option><option value="0xd57970">CORAL</option></select></label><label>SCARF<select id="scarfChoice"><option value="0xf0e5c0">CREAM</option><option value="0x9de1d0">SEAFOAM</option><option value="0xffe5ad">GOLD</option><option value="0xb9a6f4">LILAC</option></select></label></div>
+        <div class="styleChoice"><label>SKIN<select id="skinChoice"><option value="0x8d5f4e">EMBER</option><option value="0xb87958">CLAY</option><option value="0xd69b78">HONEY</option><option value="0xf0c2a0">PEARL</option><option value="0x5f3b32">UMBER</option><option value="0xf5d3ba">SUNRISE</option></select></label><label>HAT<select id="hatChoice"><option value="0xf34827">TOMATO</option><option value="0x154acc">COBALT</option><option value="0xffc523">SUNFLOWER</option><option value="0x11714d">PINE</option><option value="0x674637">CEDAR</option><option value="0xe6cb9a">SAND</option><option value="0x9de1d0">SEAFOAM</option><option value="0xb9a6f4">LILAC</option><option value="0xffe5ad">SUNLIGHT</option><option value="0x253746">MIDNIGHT</option><option value="0xd57970">CORAL</option></select></label><label>SCARF<select id="scarfChoice"><option value="0xf34827">TOMATO</option><option value="0x154acc">COBALT</option><option value="0xffc523">SUNFLOWER</option><option value="0x11714d">PINE</option><option value="0xf0e5c0">CREAM</option><option value="0x9de1d0">SEAFOAM</option><option value="0xffe5ad">GOLD</option><option value="0xb9a6f4">LILAC</option></select></label></div>
         <div id="avatarPreview" class="avatarPreview" aria-label="Avatar preview"><span class="previewBackpack"></span><span class="previewBody"></span><span class="previewHead"></span><span class="previewHat"></span><span class="previewScarf"></span><b>LIVE LOOK</b></div>
       </div>
       <div class="modeButtons">
@@ -125,7 +156,7 @@ body.updateLocked #menu,body.updateLocked #hud,body.updateLocked #pauseScreen{po
         <button id="browserRoomButton" class="browserRoomButton" type="button"><span>◎</span><b>BROWSER ROOM · NO SERVER</b><small>FRIENDS ONLY NEED THE GAME FILE</small></button>
         <p class="formNote">Use a browser room for the easy route. The address above is the included local-server fallback.</p>
       </div>
-      <p id="menuStatus" class="menuStatus" role="status" aria-live="polite">Free, original, and spacious on purpose.</p>
+      <p id="menuStatus" class="menuStatus" role="status" aria-live="polite">The tide is calm.</p>
     </section>
     <footer class="menuFooter"><span id="menuHints">WASD MOVE · E INTERACT · F EAT · C CRAFT · ESC PAUSE</span><span>MADE FOR A QUIET EVENING</span></footer>
   </main>
@@ -163,8 +194,8 @@ body.updateLocked #menu,body.updateLocked #hud,body.updateLocked #pauseScreen{po
   <div id="helpToast" class="helpToast hidden">E interacts with the highlighted thing. Fish in blue water, talk to villagers, step through the front doorways, and use the ferry to reach the outer islands. Press 1–8 or scroll the hotbar.</div>
   <div id="loading" class="loading"><div class="loadingMark">✦</div><b>FINDING THE QUIET WATER</b><small>building a very small island</small></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="three.min.js"></script>
+  <script async src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <script>
 /* Hushwater — a calm, original survival hangout with a little more to do. */
 (() => {
@@ -183,7 +214,7 @@ body.updateLocked #menu,body.updateLocked #hud,body.updateLocked #pauseScreen{po
     {x:17,z:-13,r:6.1},{x:-47,z:-22,r:4.7},{x:44,z:18,r:3.8}
   ];
   const ISLAND_DEFS = [
-    {name:'HOME ISLAND',spawn:{x:0,z:4},color:0x9abf86},
+    {name:'HOME ISLAND',spawn:{x:0,z:4},color:0x93ba67},
     // The outer islands sit beyond the horizon instead of feeling like
     // stepping stones beside the home beach. The ferry is still the safe,
     // instant travel point, while the ocean around them remains explorable.
@@ -256,7 +287,7 @@ body.updateLocked #menu,body.updateLocked #hud,body.updateLocked #pauseScreen{po
     return{x:d.worldX+c*lx-ss*lz,z:d.worldZ+ss*lx+c*lz,blockedX,blockedZ,doorLine:hz-.48};
   }
   const SAVE_KEY = 'hushwater.profile', SETTINGS_KEY = 'hushwater.settings';
-  const PALETTES = [0xf6ad91, 0x9de1d0, 0xffe5ad, 0xb9a6f4, 0x9fc2f4, 0xe9c4a8];
+  const PALETTES = [0x154acc,0xf34827,0xffc523,0x11714d,0xf6ad91, 0x9de1d0, 0xffe5ad, 0xb9a6f4, 0x9fc2f4, 0xe9c4a8];
   const TOOL_MAX_DURABILITY = { stoneAxe:40, pickaxe:55, ironPickaxe:90 };
   const SEED_TRAITS = {
     seed:{label:'meadow crop',growth:.052,food:1},
@@ -403,7 +434,7 @@ body.updateLocked #menu,body.updateLocked #hud,body.updateLocked #pauseScreen{po
     ['moveForward','MOVE FORWARD','Walk north'],['moveBackward','MOVE BACKWARD','Walk south'],['moveLeft','MOVE LEFT','Strafe left'],['moveRight','MOVE RIGHT','Strafe right'],
     ['jump','JUMP','Hop over the little world'],['interact','INTERACT','Gather, fish, open, place'],['eat','EAT','Use a food item'],['craft','CRAFT','Open the workbench'],['inventory','INVENTORY','Open your backpack'],['skills','SKILL TREE','Open your island talents'],['sprint','WALK FASTER','A gentle burst of speed'],['help','HELP','Show the small reminder']
   ];
-  const STYLE_DEFAULT = {skin:0xb87958,hat:0xe6cb9a,outfit:PALETTES[0],scarf:0xf0e5c0,hatStyle:0,backpackStyle:0,faceStyle:0};
+  const STYLE_DEFAULT = {skin:0xb87958,hat:0xf34827,outfit:PALETTES[0],scarf:0xffc523,hatStyle:0,backpackStyle:0,faceStyle:0};
   const STYLE_PALETTES = {skin:[0x8d5f4e,0xb87958,0xd69b78,0xf0c2a0],hat:[0x674637,0xe6cb9a,0x9de1d0,0xb9a6f4,0xffe5ad],outfit:PALETTES,scarf:[0xf0e5c0,0x9de1d0,0xffe5ad,0xb9a6f4]};
   const HAT_STYLE_DEFS = [{id:0,label:'CONE CAP',need:0},{id:1,label:'BRIM HAT',need:1},{id:2,label:'SOFT BEANIE',need:1},{id:3,label:'SUN BUCKET',need:2}];
   const BACKPACK_STYLE_DEFS = [{id:0,label:'ROUND PACK',need:0},{id:1,label:'ROLLTOP',need:1},{id:2,label:'SATCHEL PACK',need:1},{id:3,label:'SHELL PACK',need:2}];
@@ -462,7 +493,130 @@ body.updateLocked #menu,body.updateLocked #hud,body.updateLocked #pauseScreen{po
   function box(parent,color,x,y,z,sx,sy,sz,opts={}) { const m = new T.Mesh(new T.BoxGeometry(sx,sy,sz), material(color,opts)); m.position.set(x,y,z); m.castShadow=true; m.receiveShadow=true; parent.add(m); return m; }
   function cylinder(parent,color,x,y,z,r1,r2,h,seg=8,opts={}) { const m = new T.Mesh(new T.CylinderGeometry(r1,r2,h,seg), material(color,opts)); m.position.set(x,y,z); m.castShadow=true; m.receiveShadow=true; parent.add(m); return m; }
   function cone(parent,color,x,y,z,r,h,seg=8,opts={}) { const m = new T.Mesh(new T.ConeGeometry(r,h,seg), material(color,opts)); m.position.set(x,y,z); m.castShadow=true; m.receiveShadow=true; parent.add(m); return m; }
-  function makeTree(r) { const g = new T.Group(),snow=r.snow||r.x>320; cylinder(g,0x705340,0,1.35,0,.22,.29,2.7,7); cone(g,snow?0x789d9c:0x477a6a,0,2.6,0,1.45,2.5,8); cone(g,snow?0xdcebea:0x6f9d78,0,4.15,0,1.05,2.15,8); g.position.set(r.x,0,r.z); g.userData.phase=(r.x*3+r.z)*.11; return g; }
+  // Fieldwork collection: accessories follow the existing rig and its animation.
+  function trailGear(body,arms,legs,look){
+    const oat=0xffedc7, ink=0x263f44, ochre=0xffbc19;
+    for(const leg of legs){
+      box(leg,0x603b29,0,-.33,.053,.354,.224,.49);
+      box(leg,ink,0,-.437,.053,.367,.075,.51);
+      box(leg,ochre,0,-.248,.203,.23,.044,.06);
+      cylinder(leg,0x38594f,0,-.156,0,.183,.19,.105,9);
+    }
+    for(const arm of arms){
+      cylinder(arm,look.scarf,0,-.25,0,.166,.174,.115,9);
+      cylinder(arm,oat,0,-.17,0,.164,.164,.043,9);
+      cylinder(arm,look.skin,0,-.434,0,.123,.102,.14,8);
+    }
+    cylinder(body,0x234b42,0,.833,0,.374,.362,.18,8);
+    box(body,oat,0,1.19,.381,.025,.51,.028);
+    box(body,ochre,.165,1.311,.333,.142,.096,.052).rotation.y=.4;
+    box(body,0x175594,0,1.11,-.639,.49,.302,.095);
+    box(body,0xe9482c,0,1.245,-.69,.51,.075,.04);
+    box(body,oat,0,1.102,-.698,.142,.067,.02);
+    const roll=cylinder(body,look.scarf,0,1.59,-.52,.133,.133,.86,12);
+    roll.rotation.z=Math.PI/2;
+    for(const x of [-.27,.27]) cylinder(body,ink,x,1.59,-.52,.14,.14,.066,12).rotation.z=Math.PI/2;
+  }
+
+  function meadow(){
+    // A string of canvas pennants above the campsite.
+    const colorsCamp=[0xffbb14,0xe43c28,0x1549cd,0xffebc3,0x008762];
+    for(const side of [-1,1]){
+      cylinder(worldGroup,0x75502e,side*4.6,2.2,-2.9,.073,.093,4.4,8);
+      cylinder(worldGroup,0xffbc24,side*4.6,4.32,-2.9,.09,.09,.18,8);
+      cylinder(worldGroup,0xffb745,side*4.6,3.15,-2.9,.22,.22,.38,9,{emissive:0xff7b19,emissiveIntensity:1.3});
+      for(const y of [2.94,3.36])cylinder(worldGroup,0x244948,side*4.6,y,-2.9,.24,.24,.082,9);
+    }
+    const rope=[];
+    for(let i=0;i<=32;i++){
+      const x=(i-16)*4.6/16,y=3.44+.039*x*x;
+      rope.push(new V(x,y,-2.9));
+      if(i%2){
+        const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute([-.24,-.24*x*.078,0,.24,.24*x*.078,0,.06,-.55,.1],3));geo.computeVertexNormals();
+        const flag=new T.Mesh(geo,material(colorsCamp[(i>>1)%5],{side:T.DoubleSide}));
+        flag.position.set(x,y,-2.9);worldGroup.add(flag);
+      }
+    }
+    worldGroup.add(new T.Line(new T.BufferGeometry().setFromPoints(rope),new T.LineBasicMaterial({color:0x413826})));
+    const rug=new T.Group();rug.position.set(2.88,.025,.35);rug.rotation.y=.25;worldGroup.add(rug);
+    box(rug,0x1847af,0,0,0,1.92,.026,3.3);
+    for(const side of [-1,1]){
+      box(rug,0xffefc7,0,.016,side*1.43,1.92,.008,.072);
+      box(rug,0xe84527,0,.016,side*1.24,1.92,.008,.19);
+    }
+    for(let k=0;k<3;k++)box(rug,[0xffebc3,0xffba11,0x2046a4][k],0,.021+k*.008,0,1.18-k*.37,.008,1.18-k*.37).rotation.y=.785;
+    // Deterministic patches keep the main island identical across sessions.
+    let seed=3271;
+    const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+    const positions=[],colors=[];
+    function blade(x,z,h,w,dx,dz,color){
+      const c=new T.Color(color);
+      positions.push(x-w*dz,.022,z+w*dx,x+w*dz,.022,z-w*dx,x+dx*h*.52,h,z+dz*h*.52);
+      colors.push(c.r*.64,c.g*.64,c.b*.64,c.r*.8,c.g*.8,c.b*.8,c.r,c.g,c.b);
+    }
+    for(let i=0;i<780;i++){
+      const r=i<55?3.8+rand()*8:6+Math.sqrt(rand())*93,a=rand()*TAU,x=Math.cos(a)*r,z=Math.sin(a)*r;
+      if(Math.abs(x)<1.4||Math.abs(z)<1.4||isWaterPoint(x,z))continue;
+      const hue=[0xf84c31,0xffcb21,0xfff3ce,0x4067de][i%4];
+      for(let j=0;j<14;j++){
+        const u=x+rand()*3-1.5,v=z+rand()*3-1.5,b=rand()*TAU;if(Math.abs(u-2.88)<1.4&&Math.abs(v-.35)<2.05)continue;
+        for(let k=0;k<3;k++)blade(u,v,.12+rand()*.23,.049,Math.cos(b+k*2),Math.sin(b+k*2),k===0?0x478452:0x8ab74e);
+        if(j<4&&i%3===0){
+          blade(u,v,.36,.021,0,0.85,0x26633d);
+          for(let k=0;k<5;k++){
+            const t=k*TAU/5,dx=Math.cos(t)*.118,dz=Math.sin(t)*.118;
+            positions.push(u,.32,v+.15,u+dx-dz*.68,.407,v+.15+dz+dx*.68,u+dx+dz*.68,.407,v+.15+dz-dx*.68);
+            const c=new T.Color(hue);for(let n=0;n<3;n++)colors.push(c.r,c.g,c.b);
+          }
+        }
+      }
+    }
+    const geo=new T.BufferGeometry();
+    geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+    geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+    const mat=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide});
+    mat.onBeforeCompile=shader=>{
+      shader.uniforms.breeze={value:0};mat.userData.wind=shader.uniforms.breeze;
+      shader.vertexShader='uniform float breeze;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n transformed.x+=position.y*.19*sin(breeze+position.x*.7+position.z*.4);');
+    };
+    field=new T.Mesh(geo,mat);worldGroup.add(field);
+    const sky=new T.SphereGeometry(740,40,22);
+    const skyMat=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,
+      uniforms:{horizon:{value:scene.fog.color},zenith:{value:new T.Color()},clock:{value:0}},
+      vertexShader:'varying vec3 dir; void main(){dir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+      fragmentShader:`varying vec3 dir;uniform vec3 horizon,zenith;uniform float clock;
+        void main(){vec3 d=normalize(dir);float h=max(d.y,0.);vec3 col=mix(horizon,zenith,smoothstep(0.,.72,h));
+        vec2 p=d.xz/(h+.04)*2.+vec2(clock*.013,0.);
+        float cloud=sin(p.x+sin(p.y))+.55*sin(p.y*3.+sin(p.x*2.))+.23*sin(p.y*8.+p.x);
+        col=mix(col,horizon*1.26,smoothstep(.84,1.,cloud)*smoothstep(.04,.19,h)*.65);
+        gl_FragColor=vec4(col,1.);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+        }`});
+    canopy=new T.Mesh(sky,skyMat);canopy.renderOrder=-10;canopy.frustumCulled=false;scene.add(canopy);
+    water.material.flatShading=false;
+    water.material.onBeforeCompile=shader=>{
+      shader.uniforms.tide={value:0};water.userData.tide=shader.uniforms.tide;
+      shader.vertexShader='varying vec2 lake;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n lake=position.xy;');
+      shader.fragmentShader='uniform float tide;varying vec2 lake;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+      float f=sin(lake.y*3.6+sin(lake.x*.78+tide)+tide*1.3)+sin(lake.x*1.8-lake.y*2.2-tide*.75);
+      diffuseColor.rgb+=vec3(.38,.48,.42)*smoothstep(1.82,2.,f)*(1.-smoothstep(18.,85.,length(vViewPosition)));
+      `);
+    };
+  }
+  let field,canopy;
+  function weatherTint(night){
+    if(!field)return;
+    field.visible=canopy.visible=!state.insideHouse;
+    if(field.material.userData.wind)field.material.userData.wind.value=worldTime*1.7;
+    field.material.color.setScalar(1.22-night*.98);
+    canopy.position.copy(camera.position);
+    const u=canopy.material.uniforms;
+    u.clock.value=worldTime;u.zenith.value.setHex(0x3785dc).lerp(new T.Color(0x101431),night);
+    if(water.userData.tide)water.userData.tide.value=worldTime;
+  }
+
+  function makeTree(r) { const g = new T.Group(),snow=r.snow||r.x>320; cylinder(g,0x705340,0,1.35,0,.22,.29,2.7,7); cone(g,snow?0x789d9c:0x17634b,0,2.6,0,1.45,2.5,8); cone(g,snow?0xdcebea:0x46955c,0,4.15,0,1.05,2.15,8); g.scale.y=.88+.28*Math.abs(Math.sin(r.x+r.z));g.rotation.y=r.x;g.position.set(r.x,0,r.z); g.userData.phase=(r.x*3+r.z)*.11; return g; }
   function makeBerry(r) { const g = new T.Group(),snow=r.snow||r.x>320; for (const p of [[-.55,.55,0],[.5,.48,.1],[0,.75,-.25]]) { const b = new T.Mesh(new T.IcosahedronGeometry(.65,1),material(snow?0x879fa1:0x63956f)); b.position.set(...p); b.castShadow=true; g.add(b); } for (const p of [[-.35,.7,-.42],[.3,.62,-.38],[.1,.93,-.2]]) { const b = new T.Mesh(new T.SphereGeometry(.12,8,6),material(snow?0xb495d6:0xe77b72,{emissive:0x632b2c,emissiveIntensity:.12})); b.position.set(...p); g.add(b); } g.position.set(r.x,0,r.z); g.userData.phase=(r.x-r.z)*.14; return g; }
   function makeRock(r) { const g = new T.Group(); const rock = new T.Mesh(new T.IcosahedronGeometry(.95,1),material(0x83969a)); rock.scale.set(1.3,.75,1); rock.position.y=.65; rock.rotation.y=r.x; rock.castShadow=true; g.add(rock); const fleck = new T.Mesh(new T.IcosahedronGeometry(.42,0),material(0xb8c5bd)); fleck.scale.set(1.1,.35,.8); fleck.position.set(.25,.95,-.27); g.add(fleck); g.position.set(r.x,0,r.z); return g; }
   function makeFiber(r){
@@ -756,7 +910,7 @@ body.updateLocked #menu,body.updateLocked #hud,body.updateLocked #pauseScreen{po
     for(let i=1;i<ISLAND_DEFS.length;i++){
       const d=ISLAND_DEFS[i],g=new T.Group(),radius=d.radius||102;const addIslandResource=(kind,j,lx,lz,amount=1)=>{const id='island-'+i+'-'+kind+'-'+j;const wx=d.spawn.x+lx,wz=d.spawn.z+lz;if(!resources.some(r=>r.id===id))resources.push({id,kind,name:(kind==='tree'?'island tree':kind==='fiber'?'island reed':kind==='berry'?'island berry bush':kind),x:wx,z:wz,amount,active:true,pending:false,respawn:0,group:null,anim:null,snow:i===4,seedType:['seed','mossSeed','emberSeed','starSeed','starSeed'][i]||'seed'});};
       g.position.set(d.spawn.x,0,d.spawn.z);
-      const shore=new T.Mesh(new T.CylinderGeometry(radius+5,radius+8,1.1,64),material(i===4?0xb8d4db:0xd2bf8f));shore.position.y=-.48;g.add(shore);
+      const shore=new T.Mesh(new T.CylinderGeometry(radius+5,radius+8,1.1,64),material(i===4?0xb8d4db:0xeac78c));shore.position.y=-.48;g.add(shore);
       const land=new T.Mesh(new T.CylinderGeometry(radius-4,radius,1.25,64),material(d.color));land.position.y=-.34;land.receiveShadow=true;g.add(land);
       const inner=new T.Mesh(new T.CylinderGeometry(radius-15,radius-4,.18,64),material(i===1?0x8bb784:i===2?0xb18b72:i===4?0xe4eff0:0x8196b8));inner.position.y=.3;inner.receiveShadow=true;g.add(inner);
       makePath(g,0,18,2.2,62,.06);
@@ -838,7 +992,17 @@ body.updateLocked #menu,body.updateLocked #hud,body.updateLocked #pauseScreen{po
   function clearDropCrates(){for(const c of dropCrates)if(c.group)worldGroup.remove(c.group);dropCrates=[];}
   function clearPlacedObjects(){for(const b of buildPieces)if(b.group)worldGroup.remove(b.group);buildPieces=[];for(const c of chests){if(!CHEST_DEFS.some(d=>d.id===c.id)&&!c.interiorNpc&&c.group)worldGroup.remove(c.group);}chests=chests.filter(c=>CHEST_DEFS.some(d=>d.id===c.id)||c.interiorNpc);for(const f of portableCampfires)if(f.group)worldGroup.remove(f.group);portableCampfires=[];}
   function makeBeacon() { beacon=new T.Group(); beacon.position.set(BEACON_SITE.x,0,BEACON_SITE.z); worldGroup.add(beacon); for(let i=0;i<8;i++){const a=i/8*TAU;cylinder(beacon,0x7f7771,Math.cos(a)*1.8,.35,Math.sin(a)*1.8,.35,.48,.7,7);} cylinder(beacon,0x6a5a52,0,4,0,.32,.42,7.2,8); const ring=new T.Mesh(new T.TorusGeometry(1.05,.16,8,16),material(0xd8b46f)); ring.rotation.x=Math.PI/2; ring.position.y=6.8; beacon.add(ring); const lamp=new T.Mesh(new T.IcosahedronGeometry(.7,1),material(0x9de1d0,{emissive:0x79d5c3,emissiveIntensity:.2,transparent:true,opacity:.84})); lamp.position.y=6.95; beacon.add(lamp); beaconBeam=new T.Mesh(new T.CylinderGeometry(.12,.9,18,16,1,true),material(0xb9f2df,{transparent:true,opacity:.16,emissive:0x74d4c5,emissiveIntensity:.7,depthWrite:false})); beaconBeam.position.y=15; beaconBeam.visible=false; beacon.add(beaconBeam); beaconLight=new T.PointLight(0x8de3d4,0,24,2); beaconLight.position.y=7; beacon.add(beaconLight); }
-  function makeCampfire() { campfire=new T.Group(); campfire.position.set(0,0,0); worldGroup.add(campfire); for(let i=0;i<9;i++){const a=i/9*TAU;cylinder(campfire,0x827674,Math.cos(a)*1.25,.2,Math.sin(a)*1.25,.3,.36,.4,7);} for(let i=0;i<3;i++){const log=box(campfire,0x714936,0,.52+i*.04,0,2.2,.23,.26);log.rotation.y=i*Math.PI/3;} flame=new T.Mesh(new T.ConeGeometry(.7,1.75,7),material(0xffb65e,{emissive:0xe65e2c,emissiveIntensity:.9,transparent:true,opacity:.92})); flame.position.y=1.3; campfire.add(flame); fireLight=new T.PointLight(0xffa05a,2.2,13,2); fireLight.position.y=2.1; campfire.add(fireLight); }
+  function makeCampfire() { campfire=new T.Group(); campfire.position.set(0,0,0); worldGroup.add(campfire); for(let i=0;i<9;i++){const a=i/9*TAU;cylinder(campfire,0x827674,Math.cos(a)*1.25,.2,Math.sin(a)*1.25,.3,.36,.4,7);} for(let i=0;i<3;i++){const log=box(campfire,0x714936,0,.52+i*.04,0,2.2,.23,.26);log.rotation.y=i*Math.PI/3;} flame=new T.Mesh(new T.OctahedronGeometry(.59),material(0xffb65e,{emissive:0xe65e2c,emissiveIntensity:.9,transparent:true,opacity:.92})); flame.position.y=1.04; campfire.add(flame);
+    for(let k=0;k<6;k++){
+      const a=k*TAU/6;
+      const tongue=cone(flame,k%2?0xff8e22:0xffc644,Math.cos(a)*.36,-.03,Math.sin(a)*.36,.31,1.02,6,{emissive:k%2?0xef4514:0xffad22,emissiveIntensity:1.4});
+      tongue.rotation.z=.31*Math.cos(a);tongue.rotation.x=-.31*Math.sin(a);
+    }
+    const embers=new T.BufferGeometry(),pts=new Float32Array(24*3);
+    embers.setAttribute('position',new T.BufferAttribute(pts,3));
+    const sparks=new T.Points(embers,new T.PointsMaterial({color:0xffdb68,size:.048,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));
+    sparks.frustumCulled=false;flame.add(sparks);flame.userData.embers=embers;
+     fireLight=new T.PointLight(0xffa05a,2.2,13,2); fireLight.position.y=2.1; campfire.add(fireLight); }
   function makePortableCampfire(x,z){const g=new T.Group();g.position.set(x,0,z);for(let i=0;i<7;i++){const a=i/7*TAU;cylinder(g,0x827674,Math.cos(a)*.82,.16,Math.sin(a)*.82,.2,.26,.32,7);}for(let i=0;i<3;i++){const log=box(g,0x714936,0,.4+i*.035,0,1.45,.16,.2);log.rotation.y=i*Math.PI/3;}const f=new T.Mesh(new T.ConeGeometry(.46,1.12,7),material(0xffb65e,{emissive:0xe65e2c,emissiveIntensity:.9,transparent:true,opacity:.92}));f.position.y=.92;g.add(f);const light=new T.PointLight(0xffa05a,1.35,9,2);light.position.y=1.5;g.add(light);worldGroup.add(g);const source={id:'portable-fire-'+Date.now()+'-'+Math.random().toString(16).slice(2),x,z,group:g,flame:f,light};portableCampfires.push(source);return source;}
   function makeStars(){const g=new T.Group(),geo=new T.BufferGeometry(),pts=[];for(let i=0;i<420;i++){const a=i*2.39996,r=440+(i*73%240);pts.push(Math.cos(a)*r,90+(i*41%310),Math.sin(a)*r);}geo.setAttribute('position',new T.Float32BufferAttribute(pts,3));g.add(new T.Points(geo,new T.PointsMaterial({color:0xfff1ca,size:2.2,transparent:true,opacity:.9,fog:false})));scene.add(g);stars=g;}
   function makeMoon(){const g=new T.Group(),orb=new T.Mesh(new T.SphereGeometry(14,24,16),new T.MeshBasicMaterial({color:0xf1e8ce,transparent:true,opacity:.94,fog:false}));g.add(orb);const halo=new T.Mesh(new T.RingGeometry(17,23,32),new T.MeshBasicMaterial({color:0xbdd4e8,transparent:true,opacity:.16,depthWrite:false,side:T.DoubleSide,fog:false}));g.add(halo);g.visible=false;scene.add(g);moon=g;}
@@ -937,7 +1101,7 @@ body.updateLocked #menu,body.updateLocked #hud,body.updateLocked #pauseScreen{po
     }
   }
   function updateGroundCover(dt){grassTimer+=dt;if(grassTimer<.16)return;grassTimer=0;const dummy=new T.Object3D();for(const {mesh,blades} of grassInstances){for(let j=0;j<blades.length;j++){const b=blades[j];dummy.position.set(b.x,b.y,b.z);dummy.rotation.set(Math.sin(worldTime*1.7+b.phase)*.12,b.phase,Math.sin(worldTime*1.3+b.phase)*.1);dummy.scale.setScalar(b.scale);dummy.updateMatrix();mesh.setMatrixAt(j,dummy.matrix);}mesh.instanceMatrix.needsUpdate=true;}}
-  function buildWorld() { worldGroup=new T.Group(); resourceGroup=new T.Group(); scene.add(worldGroup,resourceGroup); const island=new T.Mesh(new T.CylinderGeometry(WORLD_RADIUS-2,WORLD_RADIUS,1.5,96),material(0x9abf86)); island.position.y=-.75; island.receiveShadow=true; worldGroup.add(island); const shoreline=new T.Mesh(new T.CylinderGeometry(WORLD_RADIUS,WORLD_RADIUS+1.5,.32,96),material(0xd2bf8f)); shoreline.position.y=-.02; shoreline.receiveShadow=true; worldGroup.add(shoreline); water=new T.Mesh(new T.PlaneGeometry(1700,1700,160,160),material(0xffffff,{vertexColors:true,transparent:true,opacity:.92,roughness:.42,metalness:.02,emissive:0x0b3448,emissiveIntensity:.12,side:T.DoubleSide})); water.geometry.attributes.position.setUsage(T.DynamicDrawUsage); waterBase=water.geometry.attributes.position.array.slice();const waveColors=[],light=new T.Color(0x80c2bd),deep=new T.Color(0x327789),shade=new T.Color();for(let k=0;k<waterBase.length;k+=3){const x=waterBase[k],z=waterBase[k+1],noise=.5+.25*Math.sin(x*.014+Math.sin(z*.008)*2)+.15*Math.cos(z*.023+x*.006)+.1*Math.sin((x+z)*.064);shade.copy(deep).lerp(light,Math.max(.12,Math.min(.86,noise)));waveColors.push(shade.r,shade.g,shade.b);}water.geometry.setAttribute('color',new T.Float32BufferAttribute(waveColors,3));water.rotation.x=-Math.PI/2; water.position.y=-.38; scene.add(water); makeWaterDetail(); makePath(worldGroup,0,13,2,58,.08); makePath(worldGroup,-16,23,34,1.5,-.32); makePath(worldGroup,25,31,56,1.45,.62); makePath(worldGroup,40,40,33,1.35,-.45); makePath(worldGroup,-6,-31,54,1.3,.17); makePond(worldGroup,17,-13,6.1); makePond(worldGroup,-47,-22,4.7); makePond(worldGroup,44,18,3.8); dockGroup=new T.Group(); dockGroup.position.set(18,.42,-108); worldGroup.add(dockGroup); for(let i=-4;i<=4;i++)box(dockGroup,i%2?0xb8895f:0xc89b6e,i*.82,0,0,.75,.28,17); for(const side of[-3.65,3.65]){for(const z of[-7.5,-3.8,0,3.8,7.5]){cylinder(dockGroup,0x674637,side,.72,z,.15,.18,1.45,8);cylinder(dockGroup,0xffd783,side,1.52,z,.16,.12,.28,8,{emissive:0xffa94f,emissiveIntensity:1.2});}box(dockGroup,0xa27b56,side,1.05,0,.12,.12,16);}for(const side of[-3.1,3.1])box(dockGroup,0x674637,side,2.05,7.7,.18,3.2,.18);box(dockGroup,0x674637,0,3.55,7.7,6.5,.18,.18);const dockSign=nameSprite('OCEAN FISHING DOCK  ·  SAFE WATER',0xffe5ad);dockSign.position.set(0,3.05,7.62);dockSign.scale.set(6.4,.72,1);dockGroup.add(dockSign);for(let i=0;i<18;i++){const t=i/17,x=lerp(2,18,t)+Math.sin(i*.9)*1.4,z=lerp(-18,-99,t),stone=new T.Mesh(new T.CylinderGeometry(.8+(i%3)*.16,.95, .12,6),material(i%2?0xc8b887:0xaeb38c));stone.position.set(x,.08,z);stone.rotation.y=i*.6;worldGroup.add(stone);}const dockGuide=nameSprite('OCEAN DOCK  ↓',0x9de1d0);dockGuide.position.set(18,3.1,-96);dockGuide.scale.set(4.8,.62,1);worldGroup.add(dockGuide);makeFerry(); makeVillage(); makeVillageWayfinding(); makeSideIslands(); makeOceanDetails(); makeVillagers(); WILDLIFE_DEFS.forEach(makeWildlife); HOSTILE_DEFS.forEach(makeHostile); FARM_DEFS.forEach(makeFarmPlot); makeBeacon(); for(const r of resources){r.group=resourceGroupFor(r);r.baseY=terrainHeightAt(r.x,r.z,true);r.group.position.y=r.baseY;r.group.visible=r.active;resourceGroup.add(r.group);} makeCampfire(); makeStars(); makeMoon(); makeFireflies(); interactionHalo=new T.Mesh(new T.RingGeometry(.82,1.06,32),material(0xffe5ad,{transparent:true,opacity:.82,emissive:0x9de1d0,emissiveIntensity:1.2,depthWrite:false,side:T.DoubleSide}));interactionHalo.rotation.x=-Math.PI/2;interactionHalo.position.y=.14;interactionHalo.visible=false;interactionHalo.renderOrder=35;worldGroup.add(interactionHalo);
+  function buildWorld() { worldGroup=new T.Group(); resourceGroup=new T.Group(); scene.add(worldGroup,resourceGroup); const island=new T.Mesh(new T.CylinderGeometry(WORLD_RADIUS-2,WORLD_RADIUS,1.5,96),material(0x86b760)); island.position.y=-.75; island.receiveShadow=true; worldGroup.add(island); const shoreline=new T.Mesh(new T.CylinderGeometry(WORLD_RADIUS,WORLD_RADIUS+1.5,.32,96),material(0xd2bf8f)); shoreline.position.y=-.18; shoreline.receiveShadow=true; worldGroup.add(shoreline); water=new T.Mesh(new T.PlaneGeometry(1700,1700,160,160),material(0xffffff,{vertexColors:true,transparent:true,opacity:.92,roughness:.42,metalness:.02,emissive:0x0b3448,emissiveIntensity:.12,side:T.DoubleSide})); water.geometry.attributes.position.setUsage(T.DynamicDrawUsage); waterBase=water.geometry.attributes.position.array.slice();const waveColors=[],light=new T.Color(0x59cfba),deep=new T.Color(0x165599),shade=new T.Color();for(let k=0;k<waterBase.length;k+=3){const x=waterBase[k],z=waterBase[k+1],noise=.5+.25*Math.sin(x*.014+Math.sin(z*.008)*2)+.15*Math.cos(z*.023+x*.006)+.1*Math.sin((x+z)*.064);shade.copy(deep).lerp(light,Math.max(.12,Math.min(.86,noise)));waveColors.push(shade.r,shade.g,shade.b);}water.geometry.setAttribute('color',new T.Float32BufferAttribute(waveColors,3));water.rotation.x=-Math.PI/2; water.position.y=-.38; scene.add(water); makeWaterDetail(); makePath(worldGroup,0,13,2,58,.08); makePath(worldGroup,-16,23,34,1.5,-.32); makePath(worldGroup,25,31,56,1.45,.62); makePath(worldGroup,40,40,33,1.35,-.45); makePath(worldGroup,-6,-31,54,1.3,.17); makePond(worldGroup,17,-13,6.1); makePond(worldGroup,-47,-22,4.7); makePond(worldGroup,44,18,3.8); dockGroup=new T.Group(); dockGroup.position.set(18,.42,-108); worldGroup.add(dockGroup); for(let i=-4;i<=4;i++)box(dockGroup,i%2?0xb8895f:0xc89b6e,i*.82,0,0,.75,.28,17); for(const side of[-3.65,3.65]){for(const z of[-7.5,-3.8,0,3.8,7.5]){cylinder(dockGroup,0x674637,side,.72,z,.15,.18,1.45,8);cylinder(dockGroup,0xffd783,side,1.52,z,.16,.12,.28,8,{emissive:0xffa94f,emissiveIntensity:1.2});}box(dockGroup,0xa27b56,side,1.05,0,.12,.12,16);}for(const side of[-3.1,3.1])box(dockGroup,0x674637,side,2.05,7.7,.18,3.2,.18);box(dockGroup,0x674637,0,3.55,7.7,6.5,.18,.18);const dockSign=nameSprite('OCEAN FISHING DOCK  ·  SAFE WATER',0xffe5ad);dockSign.position.set(0,3.05,7.62);dockSign.scale.set(6.4,.72,1);dockGroup.add(dockSign);for(let i=0;i<18;i++){const t=i/17,x=lerp(2,18,t)+Math.sin(i*.9)*1.4,z=lerp(-18,-99,t),stone=new T.Mesh(new T.CylinderGeometry(.8+(i%3)*.16,.95, .12,6),material(i%2?0xc8b887:0xaeb38c));stone.position.set(x,.08,z);stone.rotation.y=i*.6;worldGroup.add(stone);}const dockGuide=nameSprite('OCEAN DOCK  ↓',0x9de1d0);dockGuide.position.set(18,3.1,-96);dockGuide.scale.set(4.8,.62,1);worldGroup.add(dockGuide);makeFerry(); makeVillage(); makeVillageWayfinding(); makeSideIslands(); makeOceanDetails(); makeVillagers(); WILDLIFE_DEFS.forEach(makeWildlife); HOSTILE_DEFS.forEach(makeHostile); FARM_DEFS.forEach(makeFarmPlot); makeBeacon(); for(const r of resources){r.group=resourceGroupFor(r);r.baseY=terrainHeightAt(r.x,r.z,true);r.group.position.y=r.baseY;r.group.visible=r.active;resourceGroup.add(r.group);} makeCampfire(); makeStars(); makeMoon(); makeFireflies(); interactionHalo=new T.Mesh(new T.RingGeometry(.82,1.06,32),material(0xffe5ad,{transparent:true,opacity:.82,emissive:0x9de1d0,emissiveIntensity:1.2,depthWrite:false,side:T.DoubleSide}));interactionHalo.rotation.x=-Math.PI/2;interactionHalo.position.y=.14;interactionHalo.visible=false;interactionHalo.renderOrder=35;worldGroup.add(interactionHalo);
     makeShoreFoam(0,0,WORLD_RADIUS+2);for(const d of ISLAND_DEFS.slice(1))makeShoreFoam(d.spawn.x,d.spawn.z,(d.radius||102)+7);makeBrineLauncher();
     questTrail=new T.Group();for(let i=0;i<12;i++){const marker=new T.Group(),stone=new T.Mesh(new T.OctahedronGeometry(.22,0),material(i%2?0xffdf91:0x9de1d0,{emissive:i%2?0x9c672e:0x2f7f79,emissiveIntensity:.8,transparent:true,opacity:.86,depthTest:false}));stone.position.y=.22;marker.add(stone);for(const side of[-1,1]){const foot=box(marker,0xe6c98d,side*.18,.04,(i%2?-.12:.12),.14,.025,.3);foot.rotation.y=side*.25;}marker.visible=false;questTrail.add(marker);}questTrail.visible=false;questTrail.renderOrder=42;worldGroup.add(questTrail);
     // Decorative hills used to be tall cones. Up close they filled the
@@ -973,7 +1137,7 @@ body.updateLocked #menu,body.updateLocked #hud,body.updateLocked #pauseScreen{po
     const hatGeometry=hatStyle===1?new T.CylinderGeometry(.63,.63,.14,12):hatStyle===2?new T.SphereGeometry(.52,10,7):hatStyle===3?new T.CylinderGeometry(.62,.48,.34,10):new T.ConeGeometry(.53,.55,8);
     const hat=new T.Mesh(hatGeometry,material(look.hat));hat.position.set(0,hatStyle===1?2.52:hatStyle===2?2.48:2.47,0);if(hatStyle===2)hat.scale.set(1,.62,1);hat.rotation.y=.2;hat.castShadow=true;body.add(hat);
     const arms=[];for(const side of[-1,1]){const arm=cylinder(body,look.outfit,side*.5,1.28,0,.13,.16,.85,7);arm.rotation.z=side*.22;arm.userData.restZ=side*.22;arms.push(arm);}
-    const tool=new T.Group();tool.position.set(.08,-.43,-.16);arms[1].add(tool);const handle=new T.Mesh(new T.CylinderGeometry(.035,.047,.62,6),material(0x876348));handle.rotation.x=.3;tool.add(handle);const headTool=new T.Mesh(new T.BoxGeometry(.35,.13,.12),material(0xb1bec0));headTool.position.y=.28;tool.add(headTool);tool.visible=false;const legs=[];for(const side of[-1,1]){const leg=cylinder(body,0x355366,side*.2,.48,0,.16,.18,.75,7);leg.userData.restX=0;legs.push(leg);}
+    const tool=new T.Group();tool.position.set(.08,-.43,-.16);arms[1].add(tool);const handle=new T.Mesh(new T.CylinderGeometry(.035,.047,.62,6),material(0x876348));handle.rotation.x=.3;tool.add(handle);const headTool=new T.Mesh(new T.BoxGeometry(.35,.13,.12),material(0xb1bec0));headTool.position.y=.28;tool.add(headTool);tool.visible=false;const legs=[];for(const side of[-1,1]){const leg=cylinder(body,0x355366,side*.2,.48,0,.16,.18,.75,7);leg.userData.restX=0;legs.push(leg);}trailGear(body,arms,legs,look);
     const label=nameSprite(name,local?0xffe5ad:0xffffff);label.position.y=3.18;label.scale.set(3.9,.75,1);g.add(label);
     const actionRing=new T.Mesh(new T.TorusGeometry(.56,.035,6,16),material(local?0xffe5ad:0x9de1d0,{transparent:true,opacity:.75,emissive:0x79d5c3,emissiveIntensity:.3}));actionRing.rotation.x=-Math.PI/2;actionRing.position.y=.08;actionRing.visible=false;g.add(actionRing);
     return {group:g,body,torso,head,hat,arms,legs,tool,label,shadow,scarfTail,satchel,backpack,bagStrap,carryBundle,actionRing,name,color,style:look,x:0,y:0,z:0,vy:0,onGround:true,targetX:0,targetY:0,targetZ:0,targetRot:0,moving:false,jumping:false,walk:0,local,action:0,load:0};
@@ -988,7 +1152,7 @@ body.updateLocked #menu,body.updateLocked #hud,body.updateLocked #pauseScreen{po
 
   function updateAvatarLoad(a,weight=0,limit=MAX_CARRY){if(!a?.backpack)return;const ratio=clamp(Number(weight)/(Math.max(1,limit)),0,1);a.load=ratio;a.backpack.scale.set(.82+.18*ratio,.95+.42*ratio,.38+.2*ratio);a.backpack.material.color.setHex(0x5c4a46);a.backpack.material.emissive?.setHex(ratio>.82?0x2c1616:0x000000);a.backpack.material.emissiveIntensity=ratio>.82?.22:0;a.carryBundle.visible=ratio>.4;a.carryBundle.scale.setScalar(.72+ratio*.32);}
   function placeAvatar(a,x,z,y=0){a.x=a.targetX=Number(x)||0;a.z=a.targetZ=Number(z)||0;a.y=a.targetY=clamp(Number(y)||0,0,8);a.vy=0;a.onGround=a.y<=.01;a.jumping=!a.onGround;a.group.position.set(a.x,a.y,a.z);}
-  function initScene(){renderer=new T.WebGLRenderer({canvas:$('game'),antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=T.SRGBColorSpace||renderer.outputColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping||renderer.toneMapping;renderer.toneMappingExposure=1.06;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;scene=new T.Scene();scene.background=new T.Color(0x83bdc2);scene.fog=new T.Fog(0x83bdc2,125,570);camera=new T.PerspectiveCamera(52,innerWidth/innerHeight,.1,1500);camera.position.set(10,9,10);scene.add(camera);ambient=new T.HemisphereLight(0xd7f1eb,0x345468,1.7);scene.add(ambient);sun=new T.DirectionalLight(0xfff0c3,2.5);sun.position.set(-60,70,42);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-95;sun.shadow.camera.right=95;sun.shadow.camera.top=95;sun.shadow.camera.bottom=-95;scene.add(sun,sun.target);sunOrb=new T.Mesh(new T.SphereGeometry(18,24,16),new T.MeshBasicMaterial({color:0xffe6a8,fog:false}));scene.add(sunOrb);buildWorld();applySettings();setupMenu();resize();updateVisuals(0);requestAnimationFrame(loop);$('loading').classList.add('hidden');}
+  function initScene(){renderer=new T.WebGLRenderer({canvas:$('game'),antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=T.SRGBColorSpace||renderer.outputColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping||renderer.toneMapping;renderer.toneMappingExposure=1.06;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;scene=new T.Scene();scene.background=new T.Color(0xb2deeb);scene.fog=new T.Fog(0xb2deeb,125,570);camera=new T.PerspectiveCamera(52,innerWidth/innerHeight,.1,1500);camera.position.set(4.4,3.4,8);camera.lookAt(-3.4,1.75,0);scene.add(camera);ambient=new T.HemisphereLight(0xd7f1eb,0x345468,1.7);scene.add(ambient);sun=new T.DirectionalLight(0xfff0c3,2.5);sun.position.set(-60,70,42);sun.castShadow=true;sun.shadow.normalBias=.06;sun.shadow.bias=-.00035;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-95;sun.shadow.camera.right=95;sun.shadow.camera.top=95;sun.shadow.camera.bottom=-95;scene.add(sun,sun.target);sunOrb=new T.Mesh(new T.SphereGeometry(18,24,16),new T.MeshBasicMaterial({color:0xffe6a8,fog:false}));scene.add(sunOrb);buildWorld();meadow();applySettings();setupMenu();resize();updateVisuals(0);requestAnimationFrame(loop);$('loading').classList.add('hidden');}
   function setupMenu(){
     $('playerName').value=state.name; $('serverAddress').value=state.server;
     const swatches=$('colorSwatches');
@@ -1555,7 +1719,12 @@ body.updateLocked #menu,body.updateLocked #hud,body.updateLocked #pauseScreen{po
     for(const a of remotePlayers.values())a.group.visible=!inside;if(interactionHalo&&!inside)interactionHalo.visible=false;
   }
   function updateVillagers(dt=0){for(const v of villagers){const a=v.avatar;if(dt>0){v.wanderTimer-=dt;if(v.wanderTimer<=0){v.atPost=!v.atPost;v.wanderTimer=v.atPost?7.5+Math.random()*3:9+Math.random()*4;v.targetX=v.atPost?v.postX:v.homeX;v.targetZ=v.atPost?v.postZ:v.homeZ;}const dx=v.targetX-v.x,dz=v.targetZ-v.z,len=Math.hypot(dx,dz);if(len>.03){v.x+=dx/len*Math.min(len,dt*.72);v.z+=dz/len*Math.min(len,dt*.72);a.rot=lerp(a.rot,Math.atan2(dx,dz),1-Math.exp(-dt*5));}}a.x=v.x;a.z=v.z;a.y=terrainHeightAt(v.x,v.z,true);const quest=currentVillagerQuest(v),progress=villagerProgress(v),visible=!!quest&&progress.quests[quest.id]!=='done';if(a.questMarker){a.questMarker.visible=visible;if(!visible)a.questMarker.material.opacity=0;}if(a.questBeam){a.questBeam.visible=visible;if(!visible)a.questBeam.material.opacity=0;}}}
-  function updateVisuals(dt){if(water&&waterBase){const p=water.geometry.attributes.position,a=p.array;for(let i=0;i<p.count;i++){const x=waterBase[i*3],y=waterBase[i*3+1];a[i*3+2]=Math.sin(x*.055+worldTime*1.35)*.16+Math.cos(y*.045-worldTime*1.06)*.15+Math.sin((x+y)*.031+worldTime*.82)*.12;}p.needsUpdate=true;water.geometry.computeVertexNormals();if(waterDetail)waterDetail.material.map.offset.set(worldTime*.002,worldTime*.003);for(const foam of shoreFoam){foam.material.opacity=.3+.2*(.5+.5*Math.sin(worldTime*1.8+foam.position.x));foam.scale.setScalar(1+.003*Math.sin(worldTime*1.8+foam.position.z));}water.material.opacity=.91+.025*Math.sin(worldTime*.7);water.material.emissiveIntensity=.15+.07*(.5+.5*Math.sin(worldTime*.5));}if(interactionHalo?.visible){const pulse=(interactionHalo.userData.baseScale||1)*(1+.035*Math.sin(worldTime*3.2));interactionHalo.scale.setScalar(pulse);interactionHalo.material.opacity=.78;}const night=nightAmount(),dayColor=new T.Color(0x83bdc2),nightColor=new T.Color(0x29376b),fogDay=new T.Color(0x83bdc2),fogNight=new T.Color(0x27355e);scene.background.lerpColors(dayColor,nightColor,night);scene.fog.color.lerpColors(fogDay,fogNight,night);if(state.insideHouse){scene.background.setHex(0x15162b);scene.fog.color.setHex(0x15162b);}$('nightVeil').style.opacity=String(state.insideHouse?0:night*.25);stars.visible=!state.insideHouse&&night>.08;sun.intensity=lerp(2.5,.25,night);ambient.intensity=lerp(1.7,.65,night);sun.position.set((localPlayer?.x||0)+Math.cos(state.worldClock/240*TAU)*120,50+(1-night)*90,(localPlayer?.z||0)+Math.sin(state.worldClock/240*TAU)*120);sun.target.position.set(localPlayer?.x||0,0,localPlayer?.z||0);sun.target.updateMatrixWorld();fireLight.intensity=(state.fuel>0?1.2+state.fuel/65:.08)+night*1.4;flame.visible=state.fuel>0;if(flame.visible){flame.scale.setScalar(.84+Math.sin(worldTime*5)*.08);flame.rotation.y+=dt*1.8;}for(const f of portableCampfires){if(!f.flame)continue;f.flame.visible=state.fuel>0;f.light.intensity=state.fuel>0?1.0+state.fuel/90+Math.sin(worldTime*6+f.x)*.1:.04;if(f.flame.visible){f.flame.scale.setScalar(.82+Math.sin(worldTime*5.6+f.z)*.09);f.flame.rotation.y+=dt*2.1;}}if(fireflies){fireflies.visible=night>.16;for(const f of fireflies.children){const d=f.userData;d.a+=dt*(.08+Math.sin(d.phase)*.015);f.position.x=Math.cos(d.a+Math.sin(worldTime*.2+d.phase)*.12)*d.r;f.position.z=Math.sin(d.a+Math.sin(worldTime*.2+d.phase)*.12)*d.r;f.position.y=d.height+Math.sin(worldTime*1.3+d.phase)*.28;f.material.opacity=night*(.35+Math.sin(worldTime*2+d.phase)*.25);}}for(const r of resources){if(r.group)r.group.rotation.y=Math.sin(worldTime*.35+(r.group.userData.phase||0))*.025;if(r.anim){r.anim.t+=dt;const p=clamp(r.anim.t/.38,0,1);r.group.scale.setScalar(1-p*.65);r.group.position.y=(r.baseY||0)+Math.sin(p*Math.PI)*.32;if(p>=1){r.group.visible=false;r.anim=null;r.group.position.y=r.baseY||0;}}}for(const v of villagers){const a=v.avatar;a.x=v.x;a.z=v.z;a.y=terrainHeightAt(v.x,v.z,true);a.jumping=false;animateAvatar(a,dt,0);a.group.position.y=a.y+Math.sin(worldTime*1.15+v.x*.08)*.025;if(a.questMarker){a.questMarker.position.y=4.18+Math.sin(worldTime*2.2+v.x*.1)*.09;a.questMarker.material.opacity=.88+.12*Math.sin(worldTime*2.2+v.z*.1);}if(a.roleMarker)a.roleMarker.material.opacity=.72+.18*Math.sin(worldTime*1.8+v.z*.12);if(a.questBeam){a.questBeam.material.opacity=.15+.14*(.5+.5*Math.sin(worldTime*2+v.x*.06));a.questBeam.scale.y=1+.08*Math.sin(worldTime*2.4+v.z*.1);}}for(const crate of dropCrates){if(crate.group){crate.group.position.y=Math.sin(worldTime*1.5+crate.x)*.035;const target=crate.open?-.7:0;crate.lid.rotation.x=lerp(crate.lid.rotation.x,target,1-Math.exp(-dt*12));}}for(const c of chests){const target=c.open?-.95:0;c.lid.rotation.x=lerp(c.lid.rotation.x,target,1-Math.exp(-dt*12));}if(beacon){const lit=state.objective.lit;beaconBeam.visible=lit;beaconLight.intensity=lit?2.7+Math.sin(worldTime*3)*.5:0;beaconBeam.material.opacity=lit?.13+Math.sin(worldTime*2)*.04:.0;if(beaconBuild>0){beaconBuild=Math.max(0,beaconBuild-dt);beacon.scale.setScalar(1+Math.sin((1.15-beaconBuild)*Math.PI*4)*.05);if(beaconBuild===0)beacon.scale.setScalar(1);}}for(const {ring,phase,r} of waterRipples){const wave=(worldTime*.3+phase)%1;ring.scale.setScalar(.6+wave*r*.33);ring.material.opacity=(1-wave)*.25;}updateFishingVisual();updateFirstPersonRig(dt);updateOceanDetails(dt);updateGroundCover(dt);updateHudTime();updateHelp(dt);}
+  function updateVisuals(dt){if(water&&waterBase){const p=water.geometry.attributes.position,a=p.array;for(let i=0;i<p.count;i++){const x=waterBase[i*3],y=waterBase[i*3+1];a[i*3+2]=Math.sin(x*.055+worldTime*1.35)*.16+Math.cos(y*.045-worldTime*1.06)*.15+Math.sin((x+y)*.031+worldTime*.82)*.12;}p.needsUpdate=true;water.geometry.computeVertexNormals();if(waterDetail)waterDetail.material.map.offset.set(worldTime*.002,worldTime*.003);for(const foam of shoreFoam){foam.material.opacity=.3+.2*(.5+.5*Math.sin(worldTime*1.8+foam.position.x));foam.scale.setScalar(1+.003*Math.sin(worldTime*1.8+foam.position.z));}water.material.opacity=.91+.025*Math.sin(worldTime*.7);water.material.emissiveIntensity=.15+.07*(.5+.5*Math.sin(worldTime*.5));}if(interactionHalo?.visible){const pulse=(interactionHalo.userData.baseScale||1)*(1+.035*Math.sin(worldTime*3.2));interactionHalo.scale.setScalar(pulse);interactionHalo.material.opacity=.78;}const night=nightAmount(),dayColor=new T.Color(0xb2deeb),nightColor=new T.Color(0x29376b),fogDay=new T.Color(0xb2deeb),fogNight=new T.Color(0x27355e);scene.background.lerpColors(dayColor,nightColor,night);scene.fog.color.lerpColors(fogDay,fogNight,night);if(state.insideHouse){scene.background.setHex(0x15162b);scene.fog.color.setHex(0x15162b);}$('nightVeil').style.opacity=String(state.insideHouse?0:night*.25);stars.visible=!state.insideHouse&&night>.08;weatherTint(night);sun.intensity=lerp(2.5,.25,night);ambient.intensity=lerp(1.7,.65,night);sun.position.set((localPlayer?.x||0)+Math.cos(state.worldClock/240*TAU)*120,50+(1-night)*90,(localPlayer?.z||0)+Math.sin(state.worldClock/240*TAU)*120);sun.target.position.set(localPlayer?.x||0,0,localPlayer?.z||0);sun.target.updateMatrixWorld();fireLight.intensity=(state.fuel>0?1.2+state.fuel/65:.08)+night*1.4;flame.visible=state.fuel>0;if(flame.visible){flame.scale.setScalar(.84+Math.sin(worldTime*5)*.08);flame.rotation.y+=dt*.38;
+      const emb=flame.userData.embers.attributes.position;
+      for(let k=0;k<24;k++){const t=(worldTime*(.36+k%5*.07)+k*.618)%1;emb.setXYZ(k,.55*Math.sin(7*k+t*3)+t*t*.62,.24+t*1.94,.46*Math.cos(5*k+t*4))}
+      emb.needsUpdate=true;
+      for(let k=0;k<6;k++){const tip=flame.children[k];tip.scale.y=1.28+.51*Math.sin(worldTime*6.2+k*4);tip.position.y=tip.scale.y*.46-.35}
+    }for(const f of portableCampfires){if(!f.flame)continue;f.flame.visible=state.fuel>0;f.light.intensity=state.fuel>0?1.0+state.fuel/90+Math.sin(worldTime*6+f.x)*.1:.04;if(f.flame.visible){f.flame.scale.setScalar(.82+Math.sin(worldTime*5.6+f.z)*.09);f.flame.rotation.y+=dt*2.1;}}if(fireflies){fireflies.visible=night>.16;for(const f of fireflies.children){const d=f.userData;d.a+=dt*(.08+Math.sin(d.phase)*.015);f.position.x=Math.cos(d.a+Math.sin(worldTime*.2+d.phase)*.12)*d.r;f.position.z=Math.sin(d.a+Math.sin(worldTime*.2+d.phase)*.12)*d.r;f.position.y=d.height+Math.sin(worldTime*1.3+d.phase)*.28;f.material.opacity=night*(.35+Math.sin(worldTime*2+d.phase)*.25);}}for(const r of resources){if(r.group)r.group.rotation.y=Math.sin(worldTime*.35+(r.group.userData.phase||0))*.025;if(r.anim){r.anim.t+=dt;const p=clamp(r.anim.t/.38,0,1);r.group.scale.setScalar(1-p*.65);r.group.position.y=(r.baseY||0)+Math.sin(p*Math.PI)*.32;if(p>=1){r.group.visible=false;r.anim=null;r.group.position.y=r.baseY||0;}}}for(const v of villagers){const a=v.avatar;a.x=v.x;a.z=v.z;a.y=terrainHeightAt(v.x,v.z,true);a.jumping=false;animateAvatar(a,dt,0);a.group.position.y=a.y+Math.sin(worldTime*1.15+v.x*.08)*.025;if(a.questMarker){a.questMarker.position.y=4.18+Math.sin(worldTime*2.2+v.x*.1)*.09;a.questMarker.material.opacity=.88+.12*Math.sin(worldTime*2.2+v.z*.1);}if(a.roleMarker)a.roleMarker.material.opacity=.72+.18*Math.sin(worldTime*1.8+v.z*.12);if(a.questBeam){a.questBeam.material.opacity=.15+.14*(.5+.5*Math.sin(worldTime*2+v.x*.06));a.questBeam.scale.y=1+.08*Math.sin(worldTime*2.4+v.z*.1);}}for(const crate of dropCrates){if(crate.group){crate.group.position.y=Math.sin(worldTime*1.5+crate.x)*.035;const target=crate.open?-.7:0;crate.lid.rotation.x=lerp(crate.lid.rotation.x,target,1-Math.exp(-dt*12));}}for(const c of chests){const target=c.open?-.95:0;c.lid.rotation.x=lerp(c.lid.rotation.x,target,1-Math.exp(-dt*12));}if(beacon){const lit=state.objective.lit;beaconBeam.visible=lit;beaconLight.intensity=lit?2.7+Math.sin(worldTime*3)*.5:0;beaconBeam.material.opacity=lit?.13+Math.sin(worldTime*2)*.04:.0;if(beaconBuild>0){beaconBuild=Math.max(0,beaconBuild-dt);beacon.scale.setScalar(1+Math.sin((1.15-beaconBuild)*Math.PI*4)*.05);if(beaconBuild===0)beacon.scale.setScalar(1);}}for(const {ring,phase,r} of waterRipples){const wave=(worldTime*.3+phase)%1;ring.scale.setScalar(.6+wave*r*.33);ring.material.opacity=(1-wave)*.25;}updateFishingVisual();updateFirstPersonRig(dt);updateOceanDetails(dt);updateGroundCover(dt);updateHudTime();updateHelp(dt);}
   function updateHudTime(){const total=Math.floor((state.worldClock%240)/240*24*60),h=Math.floor(total/60).toString().padStart(2,'0'),m=(total%60).toString().padStart(2,'0'),phase=(state.worldClock%240)/240,period=phase<.12?'DAWN':phase<.42?'DAY':phase<.56?'DUSK':'NIGHT';$('timeLabel').textContent=period+' 01 · '+h+':'+m;}
   function updateInteractionGlow(thing){
     if(!interactionHalo)return;
