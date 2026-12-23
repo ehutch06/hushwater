@@ -43,4 +43,5 @@ jobs:
           node-version: '22'
       - run: npm install --ignore-scripts --no-audit --no-fund --no-save playwright-core@1.56.1
       - run: node review/vendor.cjs
+      - run: node review/shore.cjs
       - run: node review/coop.cjs
