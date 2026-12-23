@@ -1,0 +1,61 @@
+name: Check live Hushwater update
+on:
+  push:
+    branches: [verify/launcher-130]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: windows-latest
+    timeout-minutes: 13
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify old launcher download
+        working-directory: review
+        shell: pwsh
+        run: |
+          npm install --prefix . --no-save --ignore-scripts playwright-core@1.56.1
+          @'
+          const { _electron }=require('playwright-core'),fs=require('fs'),assert=require('node:assert/strict'),crypto=require('crypto'),path=require('path'),cp=require('child_process');
+          async function read(url){let r=await fetch(url);assert(r.ok,url+' '+r.status);return Buffer.from(await r.arrayBuffer())}
+          async function main(){
+          assert(process.env.GITHUB_ACTIONS==='true'&&process.env.RUNNER_ENVIRONMENT==='github-hosted');
+          const base='https://github.com/ehutch06/hushwater/releases/download/v0.1.1/';
+          const name='Hushwater-Setup-0.1.1.exe',old=await read(base+name),meta=(await read(base+'latest.yml')).toString();
+          assert(meta.includes(crypto.createHash('sha512').update(old).digest('base64')));
+          const target=path.join(process.env.RUNNER_TEMP,'HushwaterTest'),oldPath=target+'-old.exe';
+          fs.writeFileSync(oldPath,old);
+          const latest='https://github.com/ehutch06/hushwater/releases/latest/download/latest.yml';
+          let manifest='';
+          for(let n=0;n<36;n++){
+          const resp=await fetch(latest,{cache:'no-store'});
+          if(resp.ok){manifest=await resp.text();if(manifest.includes('version: 1.3.0'))break}
+          await new Promise(r=>setTimeout(r,10000));
+          }
+          assert(manifest.includes('version: 1.3.0')&&manifest.includes('path: Hushwater-Setup-1.3.0.exe'));
+          console.log('Public update feed lists v1.3.0');
+          cp.execFileSync(oldPath,['/S','/D='+target],{timeout:120000});
+          const app=await _electron.launch({executablePath:path.join(target,'Hushwater.exe'),timeout:45000});
+          try{
+          assert.equal(await app.evaluate(({app})=>app.getVersion()),'0.1.1');
+          const page=await app.firstWindow({timeout:45000});
+          const button=page.locator('#desktopUpdateAction');
+          try{
+          await button.waitFor({state:'visible',timeout:45000});
+          console.log('Launcher status',await page.locator('#desktopUpdateText').textContent());
+          assert.equal(await button.textContent(),'DOWNLOAD');
+          await button.click();
+          await page.waitForFunction(()=>document.querySelector('#desktopUpdateAction').textContent.includes('RESTART'),null,{timeout:120000});
+          console.log('Launcher status',await page.locator('#desktopUpdateText').textContent());
+          assert((await page.locator('#desktopUpdateText').textContent()).includes('1.3.0'));
+          }finally{console.log('Final launcher status',await page.locator('#desktopUpdateText').textContent())}
+          }finally{await app.close()}
+          }
+          main().catch(e=>{console.error(e);process.exitCode=1});
+          '@ | Set-Content check.cjs
+          node check.cjs
