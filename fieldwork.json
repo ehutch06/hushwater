@@ -1,6 +1,6 @@
 {
-  "build": 2,
-  "notes": "Sculpture Garden · Pick a new shape, meet the villagers and visit the outdoor gallery.",
-  "commit": "390a017eae704154ded469de393e6da11389eeb3",
-  "sha256": "9620ccbb40b4dbed58e9531acd7dbd37a411e9e60402a6c88be480ea926425a4"
+  "build": 3,
+  "notes": "Sunthread · A golden trail, painted faces, new sculptures and a quieter HUD. Press U for all tools.",
+  "commit": "fab21d264650551da3d978803d59a6709eadb0ab",
+  "sha256": "30cf12461da3ea568f551a0c58a35161f37aa476d9ed7dffada89265cfe797e7"
 }
