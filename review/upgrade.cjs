@@ -7,9 +7,9 @@ const name='Hushwater-Setup-0.1.1.exe',old=await read(base+name),meta=(await rea
 assert(meta.includes(crypto.createHash('sha512').update(old).digest('base64')));
 const target=path.join(process.env.RUNNER_TEMP,'HushwaterTest'),oldPath=target+'-old.exe';
 fs.writeFileSync(oldPath,old);
-for(const v of ['0.1.1','1.3.0']){
+for(const v of ['0.1.1','1.3.1']){
 console.log('Installing',v);
-cp.execFileSync(v==='0.1.1'?oldPath:path.resolve('dist/Hushwater-Setup-1.3.0.exe'),['/S','/D='+target],{timeout:120000});
+cp.execFileSync(v==='0.1.1'?oldPath:path.resolve('dist/Hushwater-Setup-1.3.1.exe'),['/S','/D='+target],{timeout:120000});
 const app=await _electron.launch({executablePath:path.join(target,'Hushwater.exe'),timeout:45000});
 try{
 assert.equal(await app.evaluate(({app})=>app.getVersion()),v);
