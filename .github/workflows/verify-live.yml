@@ -30,11 +30,12 @@ jobs:
           assert(meta.includes(crypto.createHash('sha512').update(old).digest('base64')));
           const target=path.join(process.env.RUNNER_TEMP,'HushwaterTest'),oldPath=target+'-old.exe';
           fs.writeFileSync(oldPath,old);
+          const site=await fetch('https://hushwater-download.vzrx5bvjzp.chatgpt.site/');const html=await site.text();console.log('Website',site.status,html.includes('Hushwater-Setup-1.3.1.exe'),html.includes('camper.svg'));
           const latest='https://github.com/ehutch06/hushwater/releases/latest/download/latest.yml';
           let manifest='';
-          for(let n=0;n<45;n++){
-          const resp=await fetch(latest+'?verify='+Date.now(),{cache:'no-store'});
-          if(resp.ok){manifest=await resp.text();if(manifest.includes('version: 1.3.1'))break}
+          for(let n=0;n<5;n++){
+          const resp=await fetch(latest,{cache:'no-store'});
+          console.log('Feed',resp.status);if(resp.ok){manifest=await resp.text();console.log(manifest.slice(0,35));if(manifest.includes('version: 1.3.1'))break}
           await new Promise(r=>setTimeout(r,10000));
           }
           assert(manifest.includes('version: 1.3.1')&&manifest.includes('path: Hushwater-Setup-1.3.1.exe'));
@@ -46,11 +47,7 @@ jobs:
           const page=await app.firstWindow({timeout:45000});
           const button=page.locator('#desktopUpdateAction');
           try{
-          for(let attempt=0;attempt<16;attempt++){
-          if(await button.isVisible()&&(await page.locator('#desktopUpdateText').textContent()).includes('1.3.1')) break;
-          await page.waitForTimeout(8000);
-          if(await page.locator('#desktopUpdateCheck').isVisible()) await page.locator('#desktopUpdateCheck').click()
-          }
+          await button.waitFor({state:'visible',timeout:45000});
           console.log('Launcher status',await page.locator('#desktopUpdateText').textContent());
           assert.equal(await button.textContent(),'DOWNLOAD');
           await button.click();
