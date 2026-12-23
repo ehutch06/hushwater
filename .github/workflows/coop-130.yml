@@ -1,0 +1,20 @@
+name: Hushwater live co-op test
+on:
+  push:
+    branches: [staging/hushwater-130-build5]
+permissions:
+  contents: read
+jobs:
+  coop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --ignore-scripts --no-audit --no-fund --no-save playwright-core@1.56.1
+      - run: node review/vendor.cjs
+      - run: node review/coop.cjs
