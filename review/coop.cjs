@@ -17,5 +17,16 @@ await g.waitForFunction(()=>HUSHWATER_TEST.state.connected&&HUSHWATER_TEST.remot
 assert.equal(await g.evaluate(()=>HUSHWATER_TEST.state.host),false);
 assert.equal(await h.evaluate(()=>HUSHWATER_TEST.remotes.size),1);
 console.log('Live PeerJS same-name room joined, both avatars registered');
+await h.evaluate(()=>{const t=HUSHWATER_TEST;t.spawnBuildPiece('hut',t.player.x+3,t.player.z);});
+await g.waitForFunction(()=>HUSHWATER_TEST.builds.some(b=>b.kind==='hut'));
+for(const p of [h,g])await p.evaluate(()=>{const t=HUSHWATER_TEST;t.enterHouse({house:t.builds.find(b=>b.kind==='hut').group,rect:{}});t.sendState(.1)});
+for(const p of [h,g])await p.waitForFunction(()=>{const t=HUSHWATER_TEST,a=[...t.remotes.values()][0];return a?.roomKey===t.roomKey()&&!!a.roomKey&&a.group.visible});
+console.log('Both players in the same room and visible');
+assert(await g.evaluate(()=>{const t=HUSHWATER_TEST;t.openHomeDesigner();return homeScreen.classList.contains('hidden')&&!t.ownerCanEdit(t.state.houseInteriorData)}));
+await h.evaluate(()=>{const t=HUSHWATER_TEST;t.openHomeDesigner();facade.value='clay';t.changeHomeStyle();homeFurniturePiece.value='plant';t.startHomeGhost('plant');t.arrangeHomeFurniture(.45,0);t.placeHomeFurniture()});
+await g.waitForFunction(()=>{const d=HUSHWATER_TEST.state.houseInteriorData;return d.homeStyle.facade==='clay'&&d.movableFurniture.plant.position.x===.45});
+await g.evaluate(()=>HUSHWATER_TEST.useHouseStairs());
+await h.waitForFunction(()=>![...HUSHWATER_TEST.remotes.values()][0].group.visible);
+console.log('Cottage ownership, live edits and separate floors passed');
 }finally{await b.close()}
 })()
