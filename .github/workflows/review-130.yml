@@ -27,3 +27,7 @@ jobs:
             dist/*.blockmap
             dist/latest.yml
             package-lock.json
+      - name: Test upgrade on disposable Windows runner
+        run: |
+          npm install --no-save --ignore-scripts playwright-core@1.56.1
+          node review/upgrade.cjs
