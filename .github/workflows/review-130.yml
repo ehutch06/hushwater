@@ -1,0 +1,29 @@
+name: Windows candidate (no publishing)
+on:
+  push:
+    branches: [staging/hushwater-130-build5]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm run dist
+      - run: node review/validate.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Hushwater-1.3.0-review
+          if-no-files-found: error
+          path: |
+            dist/*.exe
+            dist/*.blockmap
+            dist/latest.yml
+            package-lock.json

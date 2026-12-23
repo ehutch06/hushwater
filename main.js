@@ -11,6 +11,11 @@ function send(channel, payload) {
   if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send(channel, payload);
 }
 
+let checking;
+function checkRelease() {
+  if (!checking) checking = autoUpdater.checkForUpdates().then(() => true).finally(() => { checking = null; });
+  return checking;
+}
 function createWindow() {
   mainWindow = new BrowserWindow({
     width: 1440,
@@ -35,7 +40,7 @@ function createWindow() {
     return { action: 'deny' };
   });
 
-  if (app.isPackaged) setTimeout(() => autoUpdater.checkForUpdates(), 2500);
+  if (app.isPackaged) setTimeout(() => checkRelease().catch(() => {}), 2500);
 }
 
 app.whenReady().then(() => {
@@ -54,9 +59,9 @@ app.whenReady().then(() => {
     }
     send('update-status', { state: 'ready', version: info.version });
   });
-  autoUpdater.on('error', err => send('update-status', { state: 'error', message: err.message }));
+  autoUpdater.on('error', err => { installAfterDownload=false; send('update-status',{state:'error',message:err.message}); });
 
-  ipcMain.handle('update-check', () => autoUpdater.checkForUpdates());
+  ipcMain.handle('update-check', checkRelease);
   ipcMain.handle('update-status-current', () => lastUpdateStatus);
   ipcMain.handle('update-download', () => autoUpdater.downloadUpdate());
   ipcMain.handle('update-and-restart', async () => {
