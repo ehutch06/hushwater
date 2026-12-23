@@ -1,0 +1,36 @@
+name: Fieldwork desktop check
+on:
+  push:
+    branches: [hushwater-2-fieldwork]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - name: Package isolated Windows playtest
+        shell: pwsh
+        run: |
+          Copy-Item preview-main.js main.js -Force
+          node -e "const p=require('./package.json');p.name='hushwater-fieldwork';p.version='2.0.0-preview.1';p.build.appId='com.hushwater.fieldwork';p.build.productName='Hushwater Fieldwork';require('fs').writeFileSync('package.json',JSON.stringify(p))"
+          npx electron-builder --win dir --publish never
+      - name: Launch the packaged game and enter solo
+        shell: pwsh
+        run: |
+          $p=Start-Process -FilePath 'dist/win-unpacked/Hushwater Fieldwork.exe' -ArgumentList '--fieldwork-test' -Wait -PassThru -WindowStyle Hidden
+          if ($p.ExitCode -ne 0) { throw "Electron exited with $($p.ExitCode)" }
+          $result=Get-Content check.json -Raw | ConvertFrom-Json
+          Write-Host ($result | ConvertTo-Json)
+          if ($result[0] -ne 'playing' -or $result[1] -lt 1 -or $result[2] -lt 4) { throw 'Solo check failed' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Hushwater-Fieldwork-Windows
+          path: dist/win-unpacked/
+          retention-days: 14
