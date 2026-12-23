@@ -146,6 +146,14 @@ body.updateLocked #menu,body.updateLocked #hud,body.updateLocked #pauseScreen{po
 #hud.quiet .questPanel .objectiveKicker{display:none}
 #hud.quiet .campfireReadout{bottom:18px;right:18px;left:auto;top:auto;transform:none;animation:none;width:171px;padding:10px}
 @media(max-width:850px){#hud.quiet .hotbarWrap{width:calc(100vw - 32px)}#hud.quiet .survivalPanel,#hud.quiet .campfireReadout{bottom:100px}}
+</style><style>
+#hud.quiet .hotbarSlot{flex-basis:68px;height:64px}
+#hud.quiet .hotbarSlot b{position:absolute;left:3px;right:3px;bottom:14px;font:700 9px/11px system-ui;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#hud.quiet .hotbarSlot span{position:absolute;inset:8px 0 auto;font-size:21px;line-height:24px}
+#hud.quiet .hotbarSlot strong,#hud.quiet .hotbarDurability{bottom:2px;font:700 9px/10px system-ui}
+#hud.quiet .hotbarWrap{width:min(610px,calc(100vw - 416px))}
+#hud.quiet .questPanel,#hud.quiet .survivalPanel{animation:none;opacity:1}
+@media(max-width:850px){#hud.quiet .hotbarWrap{width:calc(100vw - 32px)}}
 </style></head>
 <body>
 
