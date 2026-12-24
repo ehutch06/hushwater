@@ -27,6 +27,15 @@ await h.evaluate(()=>{const t=HUSHWATER_TEST;t.openHomeDesigner();facade.value='
 await g.waitForFunction(()=>{const d=HUSHWATER_TEST.state.houseInteriorData;return d.homeStyle.facade==='clay'&&d.movableFurniture.plant.position.x===.45});
 await g.evaluate(()=>HUSHWATER_TEST.useHouseStairs());
 await h.waitForFunction(()=>![...HUSHWATER_TEST.remotes.values()][0].group.visible);
+await h.evaluate(()=>{const t=HUSHWATER_TEST;t.closeHomeDesigner();t.exitHouse()});
+await g.evaluate(()=>{const t=HUSHWATER_TEST;t.exitHouse();t.guideHome();const d=t.state.guideLot;t.enterHouse({house:d.shell,rect:{}});t.sendState(.1);t.requestLot()});
+await g.waitForFunction(()=>HUSHWATER_TEST.currentPlayerHome()?.address);
+const addr=await g.evaluate(()=>HUSHWATER_TEST.currentPlayerHome().address);
+await h.waitForFunction(addr=>HUSHWATER_TEST.houses.some(h=>h.userData.house.address===addr&&h.userData.house.owner),addr);
+assert(await h.evaluate(addr=>{const t=HUSHWATER_TEST,d=t.houses.find(h=>h.userData.house.address===addr).userData.house;t.enterHouse({house:d.shell,rect:{}});t.requestLot();return !t.ownerCanEdit(d)},addr));
+await g.evaluate(()=>{const t=HUSHWATER_TEST;t.openHomeDesigner();facade.value='sun';t.changeHomeStyle()});
+await h.waitForFunction(()=>HUSHWATER_TEST.state.houseInteriorData.homeStyle.facade==='sun');
+console.log('Shared cottage claim, second owner rejection and edits passed');
 console.log('Cottage ownership, live edits and separate floors passed');
 }finally{await b.close()}
 })()
