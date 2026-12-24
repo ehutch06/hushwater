@@ -20,7 +20,7 @@ ok(Math.abs(d.stairsLocal.x-2.8)<.01,'stairs hitbox');
 for(let id of ['chair','lamp','locker','kiln','kiln'])t.craftHome(id);
 ok(s.inventory.ore===0&&s.inventory.coal===0&&d.interiorChest&&d.homeStyle.crafted.length===4,'workshop');
 guest.selectedIndex=1;facade.value='sun';t.changeHomeStyle();ok(d.visitor&&d.homeStyle.facade==='sun','visitor');
-t.useHouseStairs();const q=t.resolvePosition(12-2*d.scale,13-.9*d.scale);ok(q.blockedX||q.blockedZ,'loft bed collision');const free=t.resolvePosition(12-3.7*d.scale,13+1.8*d.scale);ok(!free.blockedX&&!free.blockedZ,'open loft floor');t.useHouseStairs();
+t.useHouseStairs();const q=t.resolvePosition(12-3*d.scale,13-2*d.scale);ok(q.blockedX||q.blockedZ,'loft bed collision');const free=t.resolvePosition(12-2*d.scale,13+1.8*d.scale);ok(!free.blockedX&&!free.blockedZ,'open loft floor');t.useHouseStairs();
 t.saveRound();return [d.visitor.id,d.homeId,JSON.parse(localStorage.getItem('hushwater.profile')).round.builds.length,d.shell.children.filter(m=>m.isInstancedMesh).map(m=>m.userData.wallSlots?.length)]});
 console.log(run);await p.reload();await ready();
 assert(await p.evaluate(()=>{let t=HUSHWATER_TEST;t.startSolo();return !!t.state.hotbar[0]&&t.builds.some(b=>b.kind==='hut'&&b.homeStyle.crafted.length===4&&b.group.userData.house.visitor)}));assert.deepEqual(errors,[])

@@ -1,9 +1,9 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const pkg=require('../package.json');
-assert.equal(pkg.version,'1.5.1');assert.equal(pkg.build.appId,'com.hushwater.game');
-const file='Hushwater-Setup-1.5.1.exe';
+assert.equal(pkg.version,'1.5.2');assert.equal(pkg.build.appId,'com.hushwater.game');
+const file='Hushwater-Setup-1.5.2.exe';
 const yaml=fs.readFileSync('dist/latest.yml','utf8').replaceAll('\r','');
-assert(yaml.includes('version: 1.5.1\n')&&yaml.includes('path: '+file+'\n'));
+assert(yaml.includes('version: 1.5.2\n')&&yaml.includes('path: '+file+'\n'));
 assert(fs.statSync('dist/'+file+'.blockmap').size>0);
 const sha=crypto.createHash('sha512').update(fs.readFileSync('dist/'+file)).digest('base64');
 assert(yaml.includes('\nsha512: '+sha));
