@@ -5,7 +5,7 @@ await p.addInitScript(()=>{let r=requestAnimationFrame;window.requestAnimationFr
 await p.goto(require('url').pathToFileURL(require('path').resolve('app/index.html')).href+'#test');
 let ready=async()=>p.waitForFunction(()=>window.HUSHWATER_TEST);await ready();
 const run=await p.evaluate(()=>{
-const t=HUSHWATER_TEST,ok=(c,msg)=>{if(!c)throw Error(msg)},s=t.state;t.startSolo();t.openInventory();let slots=document.querySelectorAll('.inventorySlot');slots[0].click();document.querySelector('#beltRow button').click();ok(s.hotbar[0]&&s.hotbar.filter(Boolean).length===1,'assign');t.closeInventory();
+const t=HUSHWATER_TEST,ok=(c,msg)=>{if(!c)throw Error(msg)},s=t.state;t.startSolo();document.querySelector('#skipStory')?.click();t.openInventory();let slots=document.querySelectorAll('.inventorySlot');slots[0].click();document.querySelector('#beltRow button').click();ok(s.hotbar[0]&&s.hotbar.filter(Boolean).length===1,'assign');t.closeInventory();
 for(const [x,z] of [[84,-68],[-60,-89],[50,95]]){const house=t.houses.find(h=>h.userData.house.worldX===x&&h.userData.house.worldZ===z);ok(house,'new cottage');let d=house.userData.house;t.teleport(x-Math.sin(d.rot)*(d.hz+.8),z+Math.cos(d.rot)*(d.hz+.8));ok(t.nearestHouseDoor()?.house===house&&!t.standingInWater()&&!t.isWaterPoint(x,z),'dry doorstep');t.enterHouse(t.nearestHouseDoor());ok(s.insideHouse,'go indoors');t.exitHouse()}
 for(let i=0;i<400;i++){t.updateVillagers(.1);const moss=t.villagers.find(v=>v.id==='moss');ok(Math.hypot(moss.x-17,moss.z+13)>6.1,'Moss wet')}
 console.log('dry patrol + three entrances');t.teleport(101,14);ok(!t.standingInWater(),'dry');t.updateBrineLauncher(1);ok(!t.hostiles.some(m=>m.temporary),'lurker');
