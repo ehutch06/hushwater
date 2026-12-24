@@ -1146,7 +1146,7 @@ const palette=islandIndex>0?(islandIndex+(x>0?1:0))%4:houses.length%4;
       box(body,0xffe5ad,0,.57,.57,.27,.35,.09);box(body,0x4f7f78,0,.59,.625,.11,.14,.035,{emissive:0x285d58,emissiveIntensity:.5});
       for(const x of[-.68,.68])for(const z of[-.38,.38])box(body,0x3a3040,x,.09,z,.17,.18,.17);
       const id='villager-home-chest-'+Math.round(d.worldX*10)+'-'+Math.round(d.worldZ*10),loot=[{wood:4,food:3,fiber:5},{stone:3,scrap:2,glass:2},{rope:2,fish:2,food:3},{wood:3,stone:2,seed:2}][Math.abs(index)%4];
-      const chest={id,name:'Villager home chest',x:wx,z:wz,localX:lx,localZ:lz,group:chestGroup,lid,open:false,items:{...loot},interiorNpc:true,house:d};
+      const chest={id,name:'Villager home chest',x:wx,z:wz,localX:lx,localZ:lz,group:chestGroup,lid,open:false,initialItems:{...loot},items:{...loot},interiorNpc:true,house:d};
       chestGroup.userData.chest=chest;chests.push(chest);d.interiorChest=chest;
     }
     d.movableFurniture={rug:rugGroup,bed:bedGroup,table:tableGroup,shelf:shelfGroup,cabinet:cabinetGroup};d.furnitureDefaults={rug:{x:0,z:0,r:0},bed:{x:0,z:0,r:0},table:{x:0,z:0,r:0},shelf:{x:0,z:0,r:0},cabinet:{x:0,z:0,r:0}};
@@ -2127,7 +2127,7 @@ function nameSprite(text,color){
   function clearRemotePlayers(){for(const p of remotePlayers.values())scene.remove(p.group);remotePlayers.clear();}
   function addRemote(p){if(!p?.id||p.id===state.myId)return;const a=makeAvatar(Number(p.color)||PALETTES[1],p.name||'friend',false,p.style||{});placeAvatar(a,Number(p.x)||0,Number(p.z)||0,Number(p.y)||0);a.targetRot=a.rot=Number(p.rot)||0;a.moving=!!p.moving;a.jumping=!!p.jumping;a.remote=true;a.remoteLoad=Number(p.load)||0;updateAvatarLoad(a,a.remoteLoad,MAX_CARRY+16);a.roomKey=p.roomKey||'';a.group.visible=a.roomKey===roomKey();a.group.renderOrder=9;a.actionRing.visible=true;a.actionRing.scale.setScalar(1.45);a.actionRing.material.opacity=.9;const friendTag=nameSprite('● FRIEND',0x9de1d0);friendTag.position.y=3.78;friendTag.scale.set(2.5,.42,1);a.group.add(friendTag);a.friendTag=friendTag;const friendBeam=new T.Mesh(new T.CylinderGeometry(.055,.16,4.4,8,1,true),material(0x9de1d0,{transparent:true,opacity:.28,emissive:0x54c8bf,emissiveIntensity:.75,depthWrite:false,depthTest:false}));friendBeam.position.y=2.35;friendBeam.renderOrder=40;a.group.add(friendBeam);a.friendBeam=friendBeam;scene.add(a.group);remotePlayers.set(p.id,a);}
   function updateRemote(p){let a=remotePlayers.get(p.id);if(!a){addRemote(p);a=remotePlayers.get(p.id);}if(!a)return;a.roomKey=p.roomKey||'';a.group.visible=a.roomKey===roomKey();a.targetX=Number(p.x)||0;a.targetY=clamp(Number(p.y)||0,0,8);a.targetZ=Number(p.z)||0;a.targetRot=Number(p.rot)||0;a.moving=!!p.moving;a.jumping=!!p.jumping;a.remoteLoad=Number(p.load)||a.remoteLoad||0;updateAvatarLoad(a,a.remoteLoad,MAX_CARRY+16);}
-  function resetChests(){chests.forEach(c=>{const d=CHEST_DEFS.find(x=>x.id===c.id);c.items={...(d?.items||{})};c.open=false;c.lid.rotation.x=0;});}
+  function resetChests(){chests.forEach(c=>{const d=CHEST_DEFS.find(x=>x.id===c.id);c.items={...(d?.items||c.initialItems||{})};c.open=false;c.lid.rotation.x=0;});}
   function restoreSavedRound(){
     const r=saved?.round;
     if(!r||!r.inventory)return false;
