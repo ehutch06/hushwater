@@ -7,7 +7,7 @@ let ready=async()=>p.waitForFunction(()=>window.HUSHWATER_TEST);await ready();
 const run=await p.evaluate(()=>{
 const t=HUSHWATER_TEST,ok=(c,msg)=>{if(!c)throw Error(msg)},s=t.state;t.startSolo();document.querySelector('#skipStory')?.click();
 
-console.log('homes',JSON.stringify(t.villagers.map(v=>[v.id,v.house?.address,v.routes?.route.at(-1).g,Math.hypot(v.routes?.route.at(-1).x-v.homeX,v.routes?.route.at(-1).z-v.homeZ)])));
+for(const v of t.villagers)ok(Math.hypot(v.routes.route.at(-1).x-v.homeX,v.routes.route.at(-1).z-v.homeZ)<1,'work '+v.id);
 ok(new Set(t.villagers.map(v=>v.house)).size===9,'residents');
 let wet=[],jump=[],today={};
 for(let i=0;i<2400;i++){
@@ -16,7 +16,7 @@ for(let i=0;i<2400;i++){
  if(!v.indoors&&t.isWaterPoint(v.x,v.z))wet.push([v.id,i]);
  if(today[v.id]?.out&&!v.indoors&&Math.hypot(v.x-today[v.id].x,v.z-today[v.id].z)>1)jump.push([v.id,i]);
  today[v.id]={x:v.x,z:v.z,out:!v.indoors};
- if(i===2200)ok(v.indoors,'night '+v.id);if(i===590)ok(!v.indoors,'day '+v.id);
+ if(i===410&&v.id==='luma')ok(v.house.swing.rotation.y>1&&!v.house.addressPlate.visible,'door swing');if(i===2300)ok(v.indoors,'night '+v.id);if(i===990)ok(!v.indoors,'day '+v.id);
  }
 }
 console.log('wet',wet.slice(0,5),'jump',jump.slice(0,5));ok(!wet.length&&!jump.length,'paths');
