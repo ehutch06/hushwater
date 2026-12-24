@@ -1,7 +1,7 @@
 name: Windows candidate (no publishing)
 on:
   push:
-    branches: [staging/hushwater-152]
+    branches: [staging/hushwater-153]
 permissions:
   contents: read
 jobs:
@@ -20,7 +20,7 @@ jobs:
       - run: node review/validate.cjs
       - uses: actions/upload-artifact@v4
         with:
-          name: Hushwater-1.5.2-review
+          name: Hushwater-1.5.3-review
           if-no-files-found: error
           path: |
             dist/*.exe
